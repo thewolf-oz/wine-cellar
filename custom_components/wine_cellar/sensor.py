@@ -18,6 +18,7 @@ from .const import (
     SCHEMA_SERVICE_GET_INVENTORY,
     SCHEMA_SERVICE_GET_DISTINCT_INVENTORY,
     SCHEMA_SERVICE_GET_LOCATIONS,
+    SCHEMA_SERVICE_GET_BINS,
     SCHEMA_SERVICE_GET_PRODUCERS,
     SCHEMA_SERVICE_GET_TYPES,
     SCHEMA_SERVICE_GET_VARIETALS,
@@ -27,6 +28,7 @@ from .const import (
     SERVICE_GET_INVENTORY,
     SERVICE_GET_DISTINCT_INVENTORY,
     SERVICE_GET_LOCATIONS,
+    SERVICE_GET_BINS,
     SERVICE_GET_PRODUCERS,
     SERVICE_GET_TYPES,
     SERVICE_GET_VARIETALS,
@@ -77,6 +79,14 @@ async def async_setup_entry(
         SERVICE_GET_LOCATIONS,
         SCHEMA_SERVICE_GET_LOCATIONS,
         "_get_locations",
+        supports_response=SupportsResponse.ONLY,
+    )
+
+    # This will call Entity._get_bins
+    platform.async_register_entity_service(
+        SERVICE_GET_BINS,
+        SCHEMA_SERVICE_GET_BINS,
+        "_get_bins",
         supports_response=SupportsResponse.ONLY,
     )
 
@@ -358,6 +368,9 @@ class WineInventorySensor(CoordinatorEntity, SensorEntity):
 
     async def _get_locations(self):
         return { "locations": self._inventory_group_summary("Location") }
+
+    async def _get_bins(self):
+        return { "bins": self._inventory_group_summary("Bin") }
 
     async def _get_producers(self):
         return { "producers": self._inventory_group_summary("Producer") }

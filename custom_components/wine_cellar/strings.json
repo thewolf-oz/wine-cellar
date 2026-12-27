@@ -36,6 +36,9 @@
     "get_locations": {
       "name": "Get Locations",
       "description": "Get a summary of wine inventory by location."
+    "get_bins": {
+      "name": "Get Bins",
+      "description": "Get a summary of wine inventory by bin."
     },
     "get_producers": {
       "name": "Get Producers",

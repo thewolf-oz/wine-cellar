@@ -14,6 +14,10 @@ get_locations:
   target:
     entity:
       integration: wine_cellar
+get_bins:
+  target:
+    entity:
+      integration: wine_cellar
 get_producers:
   target:
     entity:
